@@ -1,9 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import { Check, ArrowUpRight } from "lucide-react";
+import Link from "next/link";
+import { Check } from "lucide-react";
 import { Reveal, SectionLabel } from "./reveal";
 import { openContact } from "@/lib/contact-intent";
+import { PillCtaContent } from "./pill-cta";
 
 type BillingCycle = "monthly" | "annual";
 
@@ -49,10 +51,12 @@ const tiers = [
     setupFee: "$5,900",
     monthlyRate: 399,
     periodLabel: "setup + retainer",
+    usageNote: "Includes 1,200 AI call mins/mo · $0.40/min additional",
     summary: "Your website, booking pipeline, and 24/7 AI Receptionist working together so zero leads slip through.",
     deliverables: [
       "Everything in Growth",
       "24/7 AI Receptionist trained on your business",
+      "1,200 AI call minutes/mo included ($0.40/min overage)",
       "Call recordings, transcripts & summaries",
       "Custom call routing & escalation rules",
       "Priority same-day support",
@@ -180,6 +184,15 @@ export function PricingSection() {
                     >
                       {tier.periodLabel}
                     </span>
+                    {"usageNote" in tier && tier.usageNote && (
+                      <span
+                        className={`mt-2 block text-xs ${
+                          tier.featured ? "text-background/75" : "text-foreground/75"
+                        }`}
+                      >
+                        {tier.usageNote}
+                      </span>
+                    )}
                   </div>
 
                   {/* Deliverables */}
@@ -202,22 +215,76 @@ export function PricingSection() {
                 <button
                   type="button"
                   onClick={() => openContact({ plan: tier.name })}
-                  className={`mt-10 inline-flex items-center justify-between px-6 h-14 rounded-full text-sm font-medium group transition-colors cursor-pointer ${
+                  className={`mt-10 inline-flex items-center justify-between pl-6 pr-3 h-14 rounded-full text-sm font-medium group cursor-pointer ${
                     tier.featured
-                      ? "bg-background text-foreground hover:bg-background/90"
-                      : "bg-foreground text-background hover:bg-foreground/90"
+                      ? "bg-background text-foreground"
+                      : "bg-foreground text-background"
                   }`}
                 >
-                  <span>Start with {tier.name}</span>
-                  <ArrowUpRight
-                    className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                    aria-hidden="true"
-                  />
+                  <PillCtaContent icon="arrow-up-right" inverted={tier.featured}>
+                    Start with {tier.name}
+                  </PillCtaContent>
                 </button>
               </article>
             </Reveal>
           ))}
         </div>
+
+        {/* Standalone AI Receptionist Pricing */}
+        <Reveal delay={140}>
+          <div className="mt-6 p-8 lg:p-10 rounded-3xl border border-foreground/15 bg-card flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+            <div className="flex flex-col gap-4 max-w-xl">
+              <div className="flex items-center gap-3 flex-wrap">
+                <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-muted-foreground">
+                  Standalone · AI Receptionist
+                </span>
+                <span className="text-[10px] uppercase tracking-[0.2em] px-3 py-1 rounded-full border border-foreground/20">
+                  No website build required
+                </span>
+              </div>
+              <h3 className="text-2xl lg:text-4xl font-display tracking-tight">
+                24/7 AI Receptionist
+              </h3>
+              <p className="text-sm text-muted-foreground leading-relaxed">
+                Answer every call on the first ring, book appointments directly into your calendar, and receive instant transcripts and summaries.
+              </p>
+              <ul className="grid sm:grid-cols-2 gap-x-6 gap-y-2.5 pt-1">
+                {[
+                  "1,200 AI call minutes/mo included",
+                  "$0.40/min for additional minutes",
+                  "Calendar sync & SMS confirmations",
+                  "Custom routing & live call transfers",
+                ].map((item) => (
+                  <li key={item} className="flex items-center gap-2.5 text-sm">
+                    <Check className="w-4 h-4 shrink-0 text-foreground" aria-hidden="true" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="flex flex-col lg:items-end gap-4 shrink-0 pt-6 lg:pt-0 border-t lg:border-t-0 border-foreground/10">
+              <div className="flex flex-col lg:items-end">
+                <div className="flex items-baseline gap-2">
+                  <span className="text-5xl font-display tracking-tight tabular-nums">
+                    ${billing === "annual" ? Math.round(399 * 0.85) : 399}
+                  </span>
+                  <span className="text-sm text-muted-foreground">/mo</span>
+                </div>
+                <span className="mt-1 text-xs text-muted-foreground">
+                  1,200 mins included + $0.40/min
+                </span>
+              </div>
+              <button
+                type="button"
+                onClick={() => openContact({ service: "AI Receptionist", plan: "Complete" })}
+                className="inline-flex items-center justify-center pl-6 pr-3 h-14 rounded-full bg-foreground text-background text-sm font-medium cursor-pointer group"
+              >
+                <PillCtaContent icon="arrow-up-right">Get AI Receptionist</PillCtaContent>
+              </button>
+            </div>
+          </div>
+        </Reveal>
 
         {/* Custom Scope Banner */}
         <Reveal delay={160}>
@@ -236,15 +303,27 @@ export function PricingSection() {
             <button
               type="button"
               onClick={() => openContact({ plan: "Custom" })}
-              className="shrink-0 inline-flex items-center justify-between gap-3 px-6 h-14 rounded-full border border-foreground/25 hover:bg-foreground hover:text-background text-sm font-medium transition-colors cursor-pointer group"
+              className="shrink-0 inline-flex items-center justify-center pl-6 pr-3 h-14 rounded-full border border-foreground/25 hover:bg-foreground hover:text-background text-sm font-medium transition-colors cursor-pointer group"
             >
-              <span>Request a custom quote</span>
-              <ArrowUpRight
-                className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                aria-hidden="true"
-              />
+              <PillCtaContent icon="arrow-up-right" outline>
+                Request a custom quote
+              </PillCtaContent>
             </button>
           </div>
+        </Reveal>
+
+        <Reveal delay={180}>
+          <p className="mt-6 text-center text-xs text-muted-foreground">
+            All plans are subject to our{" "}
+            <Link href="/terms" className="text-foreground underline underline-offset-4 hover:no-underline">
+              Terms and Conditions
+            </Link>{" "}
+            and{" "}
+            <Link href="/refund-policy" className="text-foreground underline underline-offset-4 hover:no-underline">
+              Refund &amp; Cancellation Policy
+            </Link>
+            . AI Receptionist plans include 1,200 AI call minutes/mo; additional usage is billed at $0.40/min.
+          </p>
         </Reveal>
 
         {/* Monochrome ROI / Value Estimator (Screenshot-style centered card) */}
@@ -354,13 +433,11 @@ export function PricingSection() {
               <button
                 type="button"
                 onClick={() => openContact({ service: "AI Receptionist", plan: "Complete" })}
-                className="inline-flex items-center justify-center gap-2 px-7 h-12 rounded-full bg-foreground text-background hover:bg-foreground/90 text-sm font-medium transition-colors cursor-pointer group"
+                className="inline-flex items-center justify-center pl-6 pr-3 h-12 rounded-full bg-foreground text-background text-sm font-medium cursor-pointer group"
               >
-                <span>Recover That Revenue: Book a Demo</span>
-                <ArrowUpRight
-                  className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                  aria-hidden="true"
-                />
+                <PillCtaContent icon="arrow-up-right">
+                  Recover That Revenue: Book a Demo
+                </PillCtaContent>
               </button>
             </div>
           </div>

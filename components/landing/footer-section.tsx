@@ -1,25 +1,28 @@
-import { ArrowUpRight, ArrowRight } from "lucide-react";
+import Link from "next/link";
 import { AnimatedWave } from "./animated-wave";
-import { site, socialLinks } from "@/lib/site";
+import { legalLinks, site, socialLinks } from "@/lib/site";
 import { socialIcons } from "./social-icons";
+import { PillCtaContent } from "./pill-cta";
+import { CookieSettingsButton } from "@/components/legal/cookie-consent";
 
 const footerLinks = {
   Services: [
-    { name: "Website Development", href: "#services" },
-    { name: "SEO Optimization", href: "#services" },
-    { name: "24/7 Booking System", href: "#booking" },
-    { name: "AI Receptionist", href: "#ai-receptionist" },
+    { name: "Website Development", href: "/#services" },
+    { name: "SEO Optimization", href: "/#services" },
+    { name: "24/7 Booking System", href: "/#booking" },
+    { name: "AI Receptionist", href: "/#ai-receptionist" },
   ],
   Company: [
-    { name: "Why choose us", href: "#why-us" },
-    { name: "How it works", href: "#how-it-works" },
-    { name: "Our work", href: "#work" },
-    { name: "Pricing", href: "#pricing" },
-    { name: "FAQ", href: "#faq" },
+    { name: "Why choose us", href: "/#why-us" },
+    { name: "How it works", href: "/#how-it-works" },
+    { name: "Our work", href: "/#work" },
+    { name: "Pricing", href: "/#pricing" },
+    { name: "FAQ", href: "/#faq" },
   ],
+  Legal: legalLinks.map((link) => ({ name: link.name, href: link.href })),
   Contact: [
     { name: site.email, href: `mailto:${site.email}` },
-    { name: "Book a consultation", href: "#contact" },
+    { name: "Book a consultation", href: "/#contact" },
   ],
 };
 
@@ -36,17 +39,16 @@ export function FooterSection() {
             Ready to be the business customers find first?
           </h2>
           <a
-            href="#contact"
-            className="shrink-0 inline-flex items-center justify-center gap-2 bg-background text-foreground hover:bg-background/90 px-8 h-14 rounded-full font-medium group transition-colors"
+            href="/#contact"
+            className="shrink-0 inline-flex items-center justify-center bg-background text-foreground pl-6 pr-3 h-14 rounded-full font-medium group"
           >
-            Get Started
-            <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+            <PillCtaContent inverted>Get Started</PillCtaContent>
           </a>
         </div>
 
-        <div className="py-16 grid grid-cols-2 md:grid-cols-5 gap-12 lg:gap-8">
+        <div className="py-16 grid grid-cols-2 md:grid-cols-6 gap-12 lg:gap-8">
           <div className="col-span-2 flex flex-col gap-6">
-            <a href="#top" className="inline-flex items-center gap-3">
+            <a href="/" className="inline-flex items-center gap-3">
               <span className="text-3xl font-brand italic font-bold tracking-[0.02em]">{site.name}</span>
               <span className="h-4 w-px bg-background/20" aria-hidden="true" />
               <span className="text-[10px] uppercase tracking-[0.24em] text-background/50">{site.suffix}</span>
@@ -79,9 +81,15 @@ export function FooterSection() {
               <ul className="flex flex-col gap-4">
                 {links.map((link) => (
                   <li key={link.name}>
-                    <a href={link.href} className="text-sm text-background/60 hover:text-background transition-colors break-all">
-                      {link.name}
-                    </a>
+                    {link.href.startsWith("/") && !link.href.startsWith("/#") ? (
+                      <Link href={link.href} className="text-sm text-background/60 hover:text-background transition-colors">
+                        {link.name}
+                      </Link>
+                    ) : (
+                      <a href={link.href} className="text-sm text-background/60 hover:text-background transition-colors break-all">
+                        {link.name}
+                      </a>
+                    )}
                   </li>
                 ))}
               </ul>
@@ -91,7 +99,20 @@ export function FooterSection() {
 
         <div className="py-8 border-t border-background/10 flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-background/50">
           <p>{`\u00A9 ${new Date().getFullYear()} ${site.fullName}. All rights reserved.`}</p>
-          <p>Websites · SEO · Booking · AI Receptionists</p>
+          <div className="flex flex-wrap items-center justify-center gap-6">
+            <Link href="/terms-and-conditions" className="hover:text-background transition-colors">
+              Terms &amp; Conditions
+            </Link>
+            <Link href="/privacy-policy" className="hover:text-background transition-colors">
+              Privacy Policy
+            </Link>
+            <Link href="/cancellation-refund-policy" className="hover:text-background transition-colors">
+              Cancellation &amp; Refund Policy
+            </Link>
+            <CookieSettingsButton className="hover:text-background transition-colors cursor-pointer underline underline-offset-4 hover:no-underline">
+              Cookie Settings
+            </CookieSettingsButton>
+          </div>
         </div>
       </div>
     </footer>

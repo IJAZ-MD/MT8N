@@ -1,8 +1,9 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { Menu, X, ArrowRight } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { navLinks, site, socialLinks } from "@/lib/site";
+import { PillCtaContent } from "./pill-cta";
 
 export function Navigation() {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -24,24 +25,24 @@ export function Navigation() {
 
   return (
     <header
-      className={`fixed z-50 transition-all duration-500 ${
+      className={`fixed z-50 transition-[top,left,right] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] ${
         isScrolled ? "top-4 left-4 right-4" : "top-0 left-0 right-0"
       }`}
     >
       <nav
         aria-label="Main"
-        className={`relative z-50 mx-auto transition-all duration-500 ${
+        className={`relative z-50 mx-auto transition-[background-color,border-color,box-shadow,border-radius,max-width] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] ${
           isScrolled || isMobileMenuOpen
             ? "bg-background/80 backdrop-blur-xl border border-foreground/10 rounded-2xl shadow-lg max-w-[1200px]"
             : "bg-transparent max-w-[1400px]"
         }`}
       >
         <div
-          className={`flex items-center justify-between transition-all duration-500 px-6 lg:px-8 ${
+          className={`flex items-center justify-between transition-[height] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] px-6 lg:px-8 ${
             isScrolled ? "h-14" : "h-20"
           }`}
         >
-          <a href="#top" className="flex items-center gap-2.5" aria-label={`${site.fullName} home`}>
+          <a href="/" className="flex items-center gap-2.5" aria-label={`${site.fullName} home`}>
             <span className={`font-brand italic font-bold tracking-[0.02em] transition-all duration-500 ${isScrolled ? "text-xl" : "text-2xl"}`}>
               {site.name}
             </span>
@@ -75,13 +76,12 @@ export function Navigation() {
               <span className="sr-only"> on Instagram (opens in a new tab)</span>
             </a>
             <a
-              href="#contact"
-              className={`inline-flex items-center gap-2 bg-foreground hover:bg-foreground/90 text-background rounded-full font-medium transition-all duration-500 group ${
-                isScrolled ? "px-4 h-8 text-xs" : "px-6 h-10 text-sm"
+              href="/#contact"
+              className={`inline-flex items-center justify-center bg-foreground text-background rounded-full font-medium transition-all duration-500 group ${
+                isScrolled ? "pl-3.5 pr-1.5 h-8 text-xs" : "pl-5 pr-2 h-10 text-sm"
               }`}
             >
-              Get Started
-              <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
+              <PillCtaContent compact={isScrolled}>Get Started</PillCtaContent>
             </a>
           </div>
 
@@ -125,7 +125,7 @@ export function Navigation() {
 
           <div className="flex flex-col gap-3 pt-8 border-t border-foreground/10">
             <a
-              href="#contact"
+              href="/#contact"
               tabIndex={isMobileMenuOpen ? 0 : -1}
               onClick={() => setIsMobileMenuOpen(false)}
               className="flex items-center justify-center bg-foreground text-background rounded-full h-14 text-base font-medium"

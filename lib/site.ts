@@ -5,9 +5,18 @@ export const site = {
   descriptor: "Digital Growth Agency",
   description:
     "MT8N Automations helps businesses grow online with custom websites, SEO, 24/7 booking systems and AI receptionists that answer every call.",
+  url: "https://mt8nautomations.com",
   email: "hello@mt8nautomations.com",
   location: "Remote-first · Serving clients worldwide",
 };
+
+export const legalLinks = [
+  { name: "Terms & Conditions", href: "/terms-and-conditions" },
+  { name: "Privacy Policy", href: "/privacy-policy" },
+  { name: "Cancellation & Refund Policy", href: "/cancellation-refund-policy" },
+  { name: "AI Disclosure", href: "/ai-disclosure" },
+  { name: "Cookie Policy", href: "/cookie-policy" },
+] as const;
 
 export const socialLinks = [
   { name: "Instagram", handle: "@mt8n.automations", href: "https://www.instagram.com/mt8n.automations" },
@@ -18,12 +27,12 @@ export const socialLinks = [
 ];
 
 export const navLinks = [
-  { name: "Services", href: "#services" },
-  { name: "How it works", href: "#how-it-works" },
-  { name: "AI Receptionist", href: "#ai-receptionist" },
-  { name: "Work", href: "#work" },
-  { name: "Pricing", href: "#pricing" },
-  { name: "FAQ", href: "#faq" },
+  { name: "Services", href: "/#services" },
+  { name: "How it works", href: "/#how-it-works" },
+  { name: "AI Receptionist", href: "/#ai-receptionist" },
+  { name: "Work", href: "/#work" },
+  { name: "Pricing", href: "/#pricing" },
+  { name: "FAQ", href: "/#faq" },
 ];
 
 export const serviceNames = [

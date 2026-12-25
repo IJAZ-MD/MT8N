@@ -1,9 +1,10 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { PhoneCall, RotateCcw, CalendarCheck, MessageSquareText, Languages, PhoneForwarded, ArrowRight } from "lucide-react";
+import { PhoneCall, RotateCcw, CalendarCheck, MessageSquareText, Languages, PhoneForwarded } from "lucide-react";
 import { useInView, SectionLabel } from "./reveal";
 import { openContact } from "@/lib/contact-intent";
+import { PillCtaContent } from "./pill-cta";
 
 type Line = { speaker: "caller" | "ai"; text: string };
 
@@ -92,14 +93,18 @@ export function AiReceptionistSection() {
               </li>
             ))}
           </ul>
-          <button
-            type="button"
-            onClick={() => openContact({ service: "AI Receptionist" })}
-            className="self-start inline-flex items-center gap-2 bg-background text-foreground hover:bg-background/90 px-8 h-14 rounded-full font-medium group transition-colors"
-          >
-            Get your AI receptionist
-            <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-          </button>
+          <div className="flex flex-wrap items-center gap-4">
+            <button
+              type="button"
+              onClick={() => openContact({ service: "AI Receptionist" })}
+              className="inline-flex items-center justify-center bg-background text-foreground pl-6 pr-3 h-14 rounded-full font-medium group cursor-pointer"
+            >
+              <PillCtaContent inverted>Get your AI receptionist</PillCtaContent>
+            </button>
+            <span className="text-sm text-background/70">
+              $399/mo · 1,200 mins included + $0.40/min
+            </span>
+          </div>
         </div>
 
         <div ref={ref} className="relative">

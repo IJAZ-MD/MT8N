@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
-export function useInView<T extends Element>(threshold = 0.15) {
+export function useInView<T extends Element>(threshold = 0.08) {
   const ref = useRef<T>(null);
   const [inView, setInView] = useState(false);
 
@@ -17,7 +17,7 @@ export function useInView<T extends Element>(threshold = 0.15) {
           observer.disconnect();
         }
       },
-      { threshold },
+      { threshold, rootMargin: "0px 0px -40px 0px" },
     );
     observer.observe(node);
     return () => observer.disconnect();
@@ -40,8 +40,8 @@ export function Reveal({
     <div
       ref={ref}
       className={cn(
-        "transition-all duration-700 ease-out motion-reduce:transition-none",
-        inView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6",
+        "transition-[opacity,transform] duration-[850ms] ease-[cubic-bezier(0.16,1,0.3,1)] will-change-[opacity,transform] motion-reduce:transition-none",
+        inView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4",
         className,
       )}
       style={{ transitionDelay: `${delay}ms` }}

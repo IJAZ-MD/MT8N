@@ -19,8 +19,8 @@ function getUpcomingWeekdays(count: number) {
   return days;
 }
 
-function isTaken(dayIndex: number, slotIndex: number) {
-  return (dayIndex * 3 + slotIndex * 2) % 5 === 0;
+function isTaken(_dayIndex: number, _slotIndex: number) {
+  return false;
 }
 
 const features = [

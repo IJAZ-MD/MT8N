@@ -1,8 +1,9 @@
 "use client";
 
 import { useEffect, useState, type FormEvent } from "react";
-import { Mail, AtSign, MapPin, Check, ArrowRight } from "lucide-react";
+import { Mail, AtSign, MapPin, Check } from "lucide-react";
 import { Reveal, SectionLabel } from "./reveal";
+import { PillCtaContent } from "./pill-cta";
 import { site, serviceNames, planNames, socialLinks } from "@/lib/site";
 import { CONTACT_INTENT_EVENT, type ContactIntent } from "@/lib/contact-intent";
 
@@ -252,10 +253,9 @@ export function ContactSection() {
 
                 <button
                   type="submit"
-                  className="inline-flex items-center justify-center gap-2 h-14 rounded-full bg-foreground text-background font-medium hover:bg-foreground/90 group transition-colors"
+                  className="inline-flex items-center justify-center h-14 pl-6 pr-3 rounded-full bg-foreground text-background font-medium group cursor-pointer"
                 >
-                  Book my free consultation
-                  <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+                  <PillCtaContent>Book my free consultation</PillCtaContent>
                 </button>
                 <p className="text-xs text-muted-foreground text-center">
                   {"We'll never share your details. No spam, ever."}

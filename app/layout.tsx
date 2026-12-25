@@ -1,7 +1,9 @@
 import React from "react"
 import type { Metadata, Viewport } from 'next'
 import { Instrument_Sans, Instrument_Serif, Bodoni_Moda } from 'next/font/google'
-import { Analytics } from '@vercel/analytics/next'
+import { CookieConsentManager } from '@/components/legal/cookie-consent'
+import { ConsentScripts } from '@/components/legal/consent-scripts'
+import { site } from '@/lib/site'
 import './globals.css'
 
 const instrumentSans = Instrument_Sans({
@@ -24,6 +26,7 @@ const brandFont = Bodoni_Moda({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(site.url),
   title: 'MT8N Automations | Websites, SEO, Booking Systems & AI Receptionists',
   description:
     'MT8N Automations is a digital growth agency helping businesses grow online with custom websites, SEO optimization, 24/7 booking systems and AI receptionists.',
@@ -51,7 +54,8 @@ export default function RootLayout({
     <html lang="en" className="bg-background">
       <body className={`${instrumentSans.variable} ${instrumentSerif.variable} ${brandFont.variable} font-sans antialiased`}>
         {children}
-        <Analytics />
+        <CookieConsentManager />
+        <ConsentScripts />
       </body>
     </html>
   )

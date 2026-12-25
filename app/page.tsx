@@ -8,7 +8,6 @@ import { AiReceptionistSection } from "@/components/landing/ai-receptionist-sect
 import { BookingDemoSection } from "@/components/landing/booking-demo-section";
 import { PortfolioSection } from "@/components/landing/portfolio-section";
 import { PricingSection } from "@/components/landing/pricing-section";
-import { TestimonialsSection } from "@/components/landing/testimonials-section";
 import { FaqSection } from "@/components/landing/faq-section";
 import { ContactSection } from "@/components/landing/contact-section";
 import { FooterSection } from "@/components/landing/footer-section";
@@ -27,7 +26,6 @@ export default function Home() {
         <BookingDemoSection />
         <PortfolioSection />
         <PricingSection />
-        <TestimonialsSection />
         <FaqSection />
         <ContactSection />
       </main>

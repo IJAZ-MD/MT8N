@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { ArrowRight, ArrowDown } from "lucide-react";
+import { ArrowDown } from "lucide-react";
+import { PillCtaContent } from "./pill-cta";
 import { AnimatedSphere } from "./animated-sphere";
 import { serviceNames } from "@/lib/site";
 
@@ -71,10 +72,9 @@ export function HeroSection() {
           >
             <a
               href="#contact"
-              className="inline-flex items-center justify-center gap-2 bg-foreground hover:bg-foreground/90 text-background px-8 h-14 text-base font-medium rounded-full group transition-colors"
+              className="inline-flex items-center justify-center bg-foreground text-background pl-6 pr-3 h-14 text-base font-medium rounded-full group"
             >
-              Get Started
-              <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+              <PillCtaContent>Get Started</PillCtaContent>
             </a>
             <a
               href="#services"
